@@ -1561,13 +1561,15 @@
   resolved "https://registry.yarnpkg.com/@consta/header/-/header-3.1.0.tgz#a2937c58af238b7453a253c81c706dc2805c6688"
   integrity sha512-wo5ayLZPa9Xthv1lWBlAYVERA7AShQ0gLUxrdpbQjnYSyqQ9lPFjKF5TRMaceIcI8xVDru40EngarHTZtPL+Qg==
 
-"@consta/icons@https://pkg.pr.new/consta-design-system/icons/@consta/icons@135cb19":
-  version "1.7.1"
-  resolved "https://pkg.pr.new/consta-design-system/icons/@consta/icons@135cb19#2fe5484814cbb108e843d4430534dddf5b165ceb"
+"@consta/icons@^1.7.2":
+  version "1.7.2"
+  resolved "https://registry.yarnpkg.com/@consta/icons/-/icons-1.7.2.tgz#a94863d73226db653627b31fafe61e8659992f20"
+  integrity sha512-14Mw615C5nRKxEpdEr5/ijbM4WGiMyvsSQCRBETltW//YmW+HXkFPf7rF7O4ue44iaquVykhUphbrUghJKoyYQ==
 
-"@consta/uikit@https://pkg.pr.new/consta-design-system/uikit/@consta/uikit@55b1010":
-  version "5.34.0-alpha.2"
-  resolved "https://pkg.pr.new/consta-design-system/uikit/@consta/uikit@55b1010#4c8ea10bcc1cdf0252e02a9de2f5bec287c15fc1"
+"@consta/uikit@^5.34.0":
+  version "5.34.0"
+  resolved "https://registry.yarnpkg.com/@consta/uikit/-/uikit-5.34.0.tgz#dd29999bdb4f2240e204c7800b5763c94f358706"
+  integrity sha512-1tV+xipUcETTSz2WMPTFvuSc5EhpLMt0UmpwJIwXVaZuM8WHCr4pGq8C+F+7VbptcCSu6WUge3wXwz6G3QMlDA==
 
 "@cspotcode/source-map-support@^0.8.0":
   version "0.8.1"
@@ -2264,9 +2266,10 @@
   optionalDependencies:
     idb-keyval "^6.2.4"
 
-"@reatom/react@https://pkg.pr.new/@reatom/react@8e287d5":
+"@reatom/react@^1001.0.1":
   version "1001.0.1"
-  resolved "https://pkg.pr.new/@reatom/react@8e287d5#c117ec42f9997da2e3287f9d0e2a22512b044150"
+  resolved "https://registry.yarnpkg.com/@reatom/react/-/react-1001.0.1.tgz#a5159652b6bc2b2a32e06f02902a0a1b4ae45995"
+  integrity sha512-xU5diWeNIrVmJs5a5G6RTPOAz3OhPTtT7iqswPKJs5tGEahf2tCWo25JKEALv79pG0eqTGGJ5W/k7llweOhe3g==
 
 "@restart/hooks@^0.3.25":
   version "0.3.27"
