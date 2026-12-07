@@ -249,7 +249,7 @@ export const knobSelect = <OPTION extends string | number>(
 
   return computed(() => {
     const valueKnob = valueKnobAtom();
-    isInitValueUndefined
+    return isInitValueUndefined
       ? valueWithUndefined(valueKnob)
       : (valueKnob as Exclude<OPTION, 'undefined'>);
   });
