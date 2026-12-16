@@ -134,10 +134,10 @@ export const StandPageNavigation = ({ className }: Props) => {
       }
     : undefined;
 
-  const codesandboxItem: LinkItem | undefined = figmaUrl
+  const codesandboxItem: LinkItem | undefined = codesandboxUrl
     ? {
         label: 'Codesandbox',
-        href: `https://codesandbox.io/embed/${stand?.stand.sandbox}`,
+        href: `https://codesandbox.io/embed/${codesandboxUrl}`,
         icon: IconForward,
         onlyIcon: false,
         iconSize: 'xs',
