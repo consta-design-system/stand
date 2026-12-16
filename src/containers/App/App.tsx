@@ -11,6 +11,7 @@ import { Menu } from '##/containers/Menu';
 import { Pages } from '##/containers/Pages';
 import { SideLinks } from '##/containers/SideLinks';
 import { VariantsPage } from '##/containers/VariantsPage';
+import { useDocumentTitle } from '##/hooks/useDocumentTitle';
 import {
   breakpointsAtom,
   useBreakpointsSubscriber,
@@ -38,6 +39,7 @@ export const App: React.FC = () => {
   const DesktopHeader = breakpoints.m ? LeftSideHeader : Null;
 
   useBreakpointsSubscriber();
+  useDocumentTitle();
 
   if (route.name === routesNames.LIBS_VARIANTS) {
     return <VariantsPage />;
