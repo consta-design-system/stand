@@ -9,6 +9,7 @@ import { Header } from '##/containers/Header';
 import { LeftSideHeader } from '##/containers/LeftSideHeader';
 import { Menu } from '##/containers/Menu';
 import { Pages } from '##/containers/Pages';
+import { PageTitle } from '##/containers/PageTitle';
 import { SideLinks } from '##/containers/SideLinks';
 import { VariantsPage } from '##/containers/VariantsPage';
 import { useDocumentTitle } from '##/hooks/useDocumentTitle';
@@ -18,6 +19,7 @@ import {
 } from '##/modules/breakpoints';
 import { pageAtom } from '##/modules/pages';
 import { routesNames } from '##/modules/router';
+import { footerAtom } from '##/modules/standsConfigs';
 
 const CustomPage = () => {
   const [page] = useAtom(pageAtom);
@@ -29,14 +31,10 @@ const CustomPage = () => {
   return null;
 };
 
-const Null = () => null;
-
 export const App: React.FC = () => {
   const { route } = useRoute();
   const testStartsWithSegment = startsWithSegment(route.name);
-  const [breakpoints] = useAtom(breakpointsAtom);
-
-  const DesktopHeader = breakpoints.m ? LeftSideHeader : Null;
+  const Footer = useAtom(footerAtom)[0].component;
 
   useBreakpointsSubscriber();
   useDocumentTitle();
@@ -48,14 +46,12 @@ export const App: React.FC = () => {
   if (testStartsWithSegment(routesNames.LIBS)) {
     return (
       <DocLayout
-        leftSide={
-          <>
-            <DesktopHeader />
-            <Menu />
-          </>
-        }
-        rightSide={<SideLinks />}
-        header={<Header />}
+        desktopHeader={<LeftSideHeader />}
+        mobileHeader={<Header />}
+        title={<PageTitle />}
+        links={<SideLinks />}
+        menu={<Menu />}
+        footer={<Footer />}
       >
         <Pages />
       </DocLayout>

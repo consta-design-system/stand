@@ -1,10 +1,11 @@
 import './DocLayout.css';
 
-import { useAtom } from '@reatom/react';
+import { reatomFactoryComponent } from '@consta/uikit/__internal__/src/utils/state/reatomFactoryComponent';
+import { reatomComponent, useAtom } from '@reatom/react';
 import React from 'react';
 
+import { gapMapAtom, sizeMapAtom } from '##/modules/adaptiveSize';
 import { breakpointsAtom } from '##/modules/breakpoints';
-import { footerAtom } from '##/modules/standsConfigs';
 import { cn } from '##/utils/bem';
 import { createMods } from '##/utils/createMods';
 
@@ -15,27 +16,40 @@ const cnDocLayout = cn('DocLayout');
 
 export const DocLayout: React.FC<{
   children?: React.ReactNode;
-  leftSide?: React.ReactNode;
-  rightSide?: React.ReactNode;
-  header?: React.ReactNode;
-}> = (props) => {
-  const [breakpoints] = useAtom(breakpointsAtom);
-
-  const Footer = useAtom(footerAtom)[0].component;
-
-  return (
-    <div className={cnDocLayout(createMods(breakpoints))}>
-      {!breakpoints.m && (
-        <div className={cnDocLayout('Header')}>{props.header}</div>
-      )}
-      <DocLayoutLeftSide>{props.leftSide}</DocLayoutLeftSide>
-      <div className={cnDocLayout('Center')}>
-        <div className={cnDocLayout('Content')}>
-          <div className={cnDocLayout('Paper')}>{props.children}</div>
+  desktopHeader?: React.ReactNode;
+  mobileHeader?: React.ReactNode;
+  menu?: React.ReactNode;
+  links?: React.ReactNode;
+  title?: React.ReactNode;
+  footer?: React.ReactNode;
+}> = reatomFactoryComponent(() => {
+  return function (props) {
+    const breakpoints = breakpointsAtom();
+    const gapMap = gapMapAtom();
+    const sizeMap = sizeMapAtom();
+    return (
+      <div
+        className={cnDocLayout(createMods(breakpoints))}
+        style={{ ...gapMap, ...sizeMap }}
+      >
+        <div className={cnDocLayout('Grid')}>
+          {!breakpoints.m && (
+            <div className={cnDocLayout('Header')}>{props.mobileHeader}</div>
+          )}
+          <div className={cnDocLayout('Title')}>{props.title}</div>
+          <DocLayoutLeftSide>
+            {breakpoints.m && props.desktopHeader}
+            {props.menu}
+          </DocLayoutLeftSide>
+          <div className={cnDocLayout('Page')}>
+            <div className={cnDocLayout('Content')}>
+              <div className={cnDocLayout('Paper')}>{props.children}</div>
+            </div>
+            {props.footer}
+          </div>
+          <DocLayoutRightSide>{props.links}</DocLayoutRightSide>
         </div>
-        <Footer />
       </div>
-      <DocLayoutRightSide>{props.rightSide}</DocLayoutRightSide>
-    </div>
-  );
-};
+    );
+  };
+});

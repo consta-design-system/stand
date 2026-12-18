@@ -1,18 +1,14 @@
 import './StandPage.css';
 
-import { useAtom } from '@reatom/react';
 import React, { memo, useMemo } from 'react';
 import { useRoute } from 'react-router5';
 
 import { LazyDocs } from '##/components/LazyDocs';
 import { PageDecorator } from '##/containers/PageDecorator';
 import { Variants } from '##/containers/Variants';
-import { gapMapAtom, sizeMapAtom } from '##/modules/adaptiveSize';
 import { cn } from '##/utils/bem';
 
 import { getStandPath, useStand } from './helpers';
-import { StandPageHeader } from './StandPageHeader';
-import { StandPageNavigation } from './StandPageNavigation';
 
 const cnStandPage = cn('StandPage');
 
@@ -20,9 +16,6 @@ export const StandPage: React.FC = memo(() => {
   const stand = useStand();
   const standID = stand?.path;
   const route = useRoute();
-
-  const [gapMap] = useAtom(gapMapAtom);
-  const [sizeMap] = useAtom(sizeMapAtom);
 
   const tab = useMemo(
     () =>
@@ -40,12 +33,7 @@ export const StandPage: React.FC = memo(() => {
 
   return (
     <PageDecorator>
-      <div key={standID} style={{ ...gapMap, ...sizeMap }}>
-        <StandPageHeader
-          stand={stand.stand}
-          className={cnStandPage('Header')}
-        />
-        <StandPageNavigation className={cnStandPage('Navigation')} />
+      <div key={standID}>
         {tab?.id === '' && stand.lazyAccess.variants && (
           <Variants
             stand={route.route.params.stand as string}

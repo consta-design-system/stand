@@ -1,13 +1,13 @@
 .stand--StandPageNavigation {
   overflow: auto;
-  margin-right: calc(var(--doc-layout-content-padding-standart) * -1);
-  margin-left: calc(var(--doc-layout-content-padding-standart) * -1);
+  margin-right: calc(var(--doc-layout-content-padding-standard) * -1);
+  margin-left: calc(var(--doc-layout-content-padding-standard) * -1);
 
   &-Wrapper {
     display: flex;
     align-items: center;
     min-width: max-content;
-    padding: var(--space-2xs) var(--doc-layout-content-padding-standart);
+    padding: var(--space-2xs) var(--doc-layout-content-padding-standard);
     gap: var(--space-m);
 
     &_isDesktop.stand--StandPageNavigation-Wrapper_hasLinks {

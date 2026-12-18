@@ -1,6 +1,6 @@
 .stand--DocLayoutLeftSide {
   position: fixed;
-  z-index: var(--doc-layout-leftside-z-index);
+  z-index: var(--doc-layout-left-side-z-index);
   top: 0;
   right: auto;
   left: 0;
@@ -37,7 +37,7 @@
 
   &-Owerlay {
     position: fixed;
-    z-index: calc(var(--doc-layout-leftside-z-index) - 1);
+    z-index: calc(var(--doc-layout-left-side-z-index) - 1);
     top: 0;
     right: 0;
     left: 0;

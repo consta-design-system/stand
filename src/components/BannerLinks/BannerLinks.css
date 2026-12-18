@@ -1,16 +1,5 @@
 .stand--BannerLinks {
   &-Button.Button {
-    --button-bg-color:
-      linear-gradient(0deg, rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 0) 100%),
-      linear-gradient(271deg, #4c7687 0%, #568caa 100%);
-    --button-bg-color-hover:
-      linear-gradient(
-        0deg,
-        rgb(255 255 255 / 0.32) 0%,
-        rgb(255 255 255 / 0.32) 100%
-      ),
-      linear-gradient(271deg, #4c7687 0%, #568caa 100%);
-
     & .icons--AnimateIconBase.Button-Icon {
       display: inline-flex;
     }

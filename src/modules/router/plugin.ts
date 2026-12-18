@@ -78,6 +78,8 @@ export const plugin: PluginFactory = (router) => {
   navigateToAction.subscribe((_, params) => {
     const payload = params?.[0];
 
+    console.log('navigateToAction', payload);
+
     if (payload && router) {
       router.navigate(payload.name, payload.params || {}, payload.opts || {});
     }

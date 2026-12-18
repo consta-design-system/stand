@@ -1,6 +1,6 @@
 import { Space } from '@consta/uikit/MixSpace';
 import { TextPropSize, textPropSize } from '@consta/uikit/Text';
-import { Atom, atom } from '@reatom/core';
+import { Atom, atom, AtomLike, computed } from '@reatom/core';
 
 import { Breakpoint, lastBreakpointAtom } from '##/modules/breakpoints';
 
@@ -107,22 +107,22 @@ const createSizeMap = (breakpoint: Breakpoint) => {
   return sizeMap;
 };
 
-export const gapMapAtom = atom(() => createGapMap(lastBreakpointAtom()));
+export const gapMapAtom = computed(() => createGapMap(lastBreakpointAtom()));
 
-export const sizeMapAtom = atom(() => createSizeMap(lastBreakpointAtom()));
+export const sizeMapAtom = computed(() => createSizeMap(lastBreakpointAtom()));
 
 const createSizeAtomMapFabric = () => {
-  const map = {} as Record<TextPropSize, Atom<TextPropSize>>;
+  const map = {} as Record<TextPropSize, AtomLike<TextPropSize>>;
   for (let index = 0; index < textPropSize.length; index++) {
     const size = textPropSize[index];
-    map[size] = atom(() => sizeMap[lastBreakpointAtom()][size]);
+    map[size] = computed(() => sizeMap[lastBreakpointAtom()][size]);
   }
 
   return map;
 };
 
 const createSpaceAtomMapFabric = () => {
-  const map = {} as Record<Gap, Atom<Gap>>;
+  const map = {} as Record<Gap, AtomLike<Gap>>;
   const gaps = [
     'm',
     '3xs',
@@ -139,7 +139,7 @@ const createSpaceAtomMapFabric = () => {
   ] as const;
   for (let index = 0; index < gaps.length; index++) {
     const gap = gaps[index];
-    map[gap] = atom(() => gapMap[lastBreakpointAtom()][gap]);
+    map[gap] = computed(() => gapMap[lastBreakpointAtom()][gap]);
   }
   return map;
 };

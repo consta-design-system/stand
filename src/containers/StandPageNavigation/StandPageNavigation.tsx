@@ -40,9 +40,10 @@ export const StandPageNavigation = ({ className }: Props) => {
   const navigateTo = useAction(navigateToAction);
   const [router] = useAtom(routerAtom);
   const stand = useStand();
+
   const navigationList = useNavigationList();
   const ref = useRef<HTMLDivElement>(null);
-  const acnorContextMenu = useRef<HTMLButtonElement>(null);
+  const anchorContextMenu = useRef<HTMLButtonElement>(null);
   const { isDesktop } = useBreakpoints({
     ref,
     map: { isDesktop: 768 },
@@ -68,26 +69,29 @@ export const StandPageNavigation = ({ className }: Props) => {
 
   const hasLinks = Boolean(codesandboxUrl || figmaUrl || githubUrl);
 
-  const handleClick = useCallback((value: NavigationItem) => {
-    if (value.id) {
-      navigateTo({
-        name: routesNames.LIBS_LIB_STAND_TAB,
-        params: {
-          stand: stand?.id,
-          lib: stand?.lib.id,
-          tab: value.id,
-        },
-      });
-    } else {
-      navigateTo({
-        name: routesNames.LIBS_LIB_STAND,
-        params: {
-          stand: stand?.id,
-          lib: stand?.lib.id,
-        },
-      });
-    }
-  }, []);
+  const handleClick = useCallback(
+    (value: NavigationItem) => {
+      if (value.id) {
+        navigateTo({
+          name: routesNames.LIBS_LIB_STAND_TAB,
+          params: {
+            stand: stand?.id,
+            lib: stand?.lib.id,
+            tab: value.id,
+          },
+        });
+      } else {
+        navigateTo({
+          name: routesNames.LIBS_LIB_STAND,
+          params: {
+            stand: stand?.id,
+            lib: stand?.lib.id,
+          },
+        });
+      }
+    },
+    [stand],
+  );
 
   useEffect(() => {
     if (
@@ -106,7 +110,7 @@ export const StandPageNavigation = ({ className }: Props) => {
 
   useClickOutside({
     isActive: true,
-    ignoreClicksInsideRefs: [acnorContextMenu],
+    ignoreClicksInsideRefs: [anchorContextMenu],
     handler: setContextMenuIsOpen.off,
   });
 
@@ -164,7 +168,7 @@ export const StandPageNavigation = ({ className }: Props) => {
               ])}
             >
               <Button
-                ref={acnorContextMenu}
+                ref={anchorContextMenu}
                 form="round"
                 size="s"
                 onlyIcon
@@ -209,7 +213,7 @@ export const StandPageNavigation = ({ className }: Props) => {
       </div>
       <ContextMenu
         className={cnStandPageNavigation('ContextMenu')}
-        anchorRef={acnorContextMenu}
+        anchorRef={anchorContextMenu}
         isOpen={contextMenuIsOpen}
         isMobile
         direction="downStartLeft"

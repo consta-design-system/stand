@@ -12,7 +12,7 @@ const routesNames = {
   LIBS_LIB: 'LIBS.LIB',
   LIBS_LIB_STAND: 'LIBS.LIB.STAND',
   LIBS_LIB_STAND_TAB: 'LIBS.LIB.STAND.TAB',
-};
+} as const;
 
 export const createRoutes = () => {
   const routes: RouterItem[] = [
