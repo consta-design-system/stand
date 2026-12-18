@@ -14,9 +14,23 @@ import { stands } from '##/modules/stands';
 import { reatomBoolean } from '##/primitives/reatomBoolean';
 import { PreparedStand } from '##/types';
 
-export const fieldRefAtom = atom<React.RefObject<HTMLDivElement | null>>({
-  current: null,
-});
+export const fieldElAtom = atom<HTMLDivElement | null>(null).extend(
+  (target) => ({
+    setElement: (element: HTMLDivElement | null) => {
+      target.set(element);
+    },
+  }),
+);
+
+export const fieldInputElAtom = atom<HTMLInputElement | null>(null).extend(
+  (target) => ({
+    setElement: (element: HTMLInputElement | null) => {
+      target.set(element);
+    },
+  }),
+);
+
+export const fieldRefAtom = computed(() => ({ current: fieldElAtom() }));
 
 type NormalizeSearchItem = {
   label: PreparedStand['stand']['title'];
@@ -195,12 +209,12 @@ export const searchListLengthAtom = computed(() => {
 });
 
 export const dropDownTopPositionAtom = computed(() => {
-  const fieldRef = fieldRefAtom();
+  const fieldEl = fieldElAtom();
 
   leftSideScrollContainerScrollTopAtom();
 
-  if (fieldRef.current) {
-    const { height, top } = fieldRef.current.getBoundingClientRect();
+  if (fieldEl) {
+    const { height, top } = fieldEl.getBoundingClientRect();
     return height + top;
   }
 

@@ -10,7 +10,7 @@ import { cn } from '##/utils/bem';
 
 const cnMdxMenuTransfer = cn('MdxMenuTransfer');
 
-export const MdxMenuTransfer = ({ className }: { className: string }) => {
+export const MdxMenuTransfer = ({ className }: { className?: string }) => {
   const [menuMdx] = useAtom(menuMdxAtom);
 
   const { route } = useRoute();

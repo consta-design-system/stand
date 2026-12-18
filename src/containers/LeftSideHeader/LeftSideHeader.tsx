@@ -10,9 +10,7 @@ import { buildLink } from '##/hooks/useLink';
 import Logo from '##/images/Logo.image.svg';
 import { headerLeftSideElementAtom } from '##/modules/header';
 import {
-  distanseElementAtom,
   fieldElementAtom,
-  leftSideDistanceHelperHeightAtom,
   leftSideFixedSearchFieldAtom,
 } from '##/modules/layout';
 import { mainPageAtom } from '##/modules/pages';
@@ -22,14 +20,10 @@ const cnLeftSideHeader = cn('LeftSideHeader');
 
 export const LeftSideHeader = memo(() => {
   const [searchFixed] = useAtom(leftSideFixedSearchFieldAtom);
-  const [distanceHelperHeight] = useAtom(leftSideDistanceHelperHeightAtom);
 
-  // const headerLeftSideRef = useRef<HTMLDivElement>(null);
   const routeName = useAtom(mainPageAtom)[0]?.routeName;
   const router = useRouter();
-  const setDistanseElement = useAction((el: HTMLDivElement | null) => {
-    distanseElementAtom.set(el);
-  });
+
   const setFieldElement = useAction((el: HTMLDivElement | null) => {
     fieldElementAtom.set(el);
   });
@@ -54,7 +48,7 @@ export const LeftSideHeader = memo(() => {
       >
         <Logo className={cnLeftSideHeader('Logo')} />
       </LinkTag>
-      <div ref={setDistanseElement} style={{ height: distanceHelperHeight }} />
+      <div className={cnLeftSideHeader('Helper')} />
       <div
         className={cnLeftSideHeader('SearchBox', { fixed: searchFixed }, [
           cnMixSpace({ pH: 'xl', pV: 'xs' }),
@@ -63,7 +57,6 @@ export const LeftSideHeader = memo(() => {
       >
         <SearchDesktop />
       </div>
-      <div className={cnLeftSideHeader('Separator')} />
     </div>
   );
 });

@@ -5,10 +5,9 @@ import { IconForward } from '@consta/icons/IconForward';
 import { IconGitHub } from '@consta/icons/IconGitHub';
 import { IconKebab } from '@consta/icons/IconKebab';
 import { Button } from '@consta/uikit/Button';
-import { ChoiceGroup } from '@consta/uikit/ChoiceGroup';
 import { ContextMenu } from '@consta/uikit/ContextMenu';
+import { Tabs } from '@consta/uikit/Tabs';
 import { useTheme } from '@consta/uikit/Theme';
-import { useBreakpoints } from '@consta/uikit/useBreakpoints';
 import { useClickOutside } from '@consta/uikit/useClickOutside';
 import { useFlag } from '@consta/uikit/useFlag';
 import { useAction, useAtom } from '@reatom/react';
@@ -16,6 +15,7 @@ import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 
 import { useStand } from '##/containers/StandPage/helpers';
 import IconFigma from '##/icons/Figma.icon.svg';
+import { breakpointsAtom } from '##/modules/breakpoints';
 import { navigateToAction, routerAtom, routesNames } from '##/modules/router';
 import { componentRepositoryUrlAtom, figmaAtom } from '##/modules/stand';
 import { cn } from '##/utils/bem';
@@ -40,14 +40,12 @@ export const StandPageNavigation = ({ className }: Props) => {
   const navigateTo = useAction(navigateToAction);
   const [router] = useAtom(routerAtom);
   const stand = useStand();
+
   const navigationList = useNavigationList();
   const ref = useRef<HTMLDivElement>(null);
-  const acnorContextMenu = useRef<HTMLButtonElement>(null);
-  const { isDesktop } = useBreakpoints({
-    ref,
-    map: { isDesktop: 768 },
-    isActive: true,
-  });
+  const anchorContextMenu = useRef<HTMLButtonElement>(null);
+  const [breakpoints] = useAtom(breakpointsAtom);
+
   const { themeClassNames } = useTheme();
   const [contextMenuIsOpen, setContextMenuIsOpen] = useFlag();
 
@@ -68,26 +66,29 @@ export const StandPageNavigation = ({ className }: Props) => {
 
   const hasLinks = Boolean(codesandboxUrl || figmaUrl || githubUrl);
 
-  const handleClick = useCallback((value: NavigationItem) => {
-    if (value.id) {
-      navigateTo({
-        name: routesNames.LIBS_LIB_STAND_TAB,
-        params: {
-          stand: stand?.id,
-          lib: stand?.lib.id,
-          tab: value.id,
-        },
-      });
-    } else {
-      navigateTo({
-        name: routesNames.LIBS_LIB_STAND,
-        params: {
-          stand: stand?.id,
-          lib: stand?.lib.id,
-        },
-      });
-    }
-  }, []);
+  const handleClick = useCallback(
+    (value: NavigationItem) => {
+      if (value.id) {
+        navigateTo({
+          name: routesNames.LIBS_LIB_STAND_TAB,
+          params: {
+            stand: stand?.id,
+            lib: stand?.lib.id,
+            tab: value.id,
+          },
+        });
+      } else {
+        navigateTo({
+          name: routesNames.LIBS_LIB_STAND,
+          params: {
+            stand: stand?.id,
+            lib: stand?.lib.id,
+          },
+        });
+      }
+    },
+    [stand],
+  );
 
   useEffect(() => {
     if (
@@ -106,7 +107,7 @@ export const StandPageNavigation = ({ className }: Props) => {
 
   useClickOutside({
     isActive: true,
-    ignoreClicksInsideRefs: [acnorContextMenu],
+    ignoreClicksInsideRefs: [anchorContextMenu],
     handler: setContextMenuIsOpen.off,
   });
 
@@ -153,32 +154,39 @@ export const StandPageNavigation = ({ className }: Props) => {
       <div ref={ref} className={cnStandPageNavigation(null, [className])}>
         <div
           className={cnStandPageNavigation('Wrapper', {
-            isDesktop,
+            breakpointM: breakpoints.m,
             hasLinks,
           })}
         >
-          {hasLinks && !isDesktop && (
-            <div
-              className={cnStandPageNavigation('Links', [
-                themeClassNames.color.invert,
-              ])}
-            >
+          <Tabs
+            size="s"
+            className={cnStandPageNavigation('Tabs')}
+            items={navigationList}
+            value={value}
+            onChange={handleClick}
+            view={!breakpoints.m ? 'bordered' : 'clear'}
+            fitMode="scroll"
+          />
+          {hasLinks && !breakpoints.s && (
+            <div className={cnStandPageNavigation('Links', { mobile: true })}>
               <Button
-                ref={acnorContextMenu}
+                ref={anchorContextMenu}
                 form="round"
                 size="s"
                 onlyIcon
                 onClick={setContextMenuIsOpen.toggle}
                 iconLeft={IconKebab}
-                iconSize="m"
+                view="ghost"
               />
             </div>
           )}
-          {hasLinks && isDesktop && (
+          {hasLinks && breakpoints.s && (
             <div
-              className={cnStandPageNavigation('Links', [
-                themeClassNames.color.invert,
-              ])}
+              className={cnStandPageNavigation(
+                'Links',
+                { desktop: true, breakpointM: breakpoints.m },
+                [themeClassNames.color.invert],
+              )}
             >
               {items.map(({ onlyIcon, href, icon, label, iconSize }, index) => (
                 <Button
@@ -196,20 +204,11 @@ export const StandPageNavigation = ({ className }: Props) => {
               ))}
             </div>
           )}
-          <div className={cnStandPageNavigation('Tabs')}>
-            <ChoiceGroup
-              size="s"
-              items={navigationList}
-              value={value}
-              name="StandPageNavigation"
-              onChange={handleClick}
-            />
-          </div>
         </div>
       </div>
       <ContextMenu
         className={cnStandPageNavigation('ContextMenu')}
-        anchorRef={acnorContextMenu}
+        anchorRef={anchorContextMenu}
         isOpen={contextMenuIsOpen}
         isMobile
         direction="downStartLeft"

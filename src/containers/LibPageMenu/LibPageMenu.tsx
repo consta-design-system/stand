@@ -91,14 +91,12 @@ export const LibPageMenu = memo(() => {
     openPrimaryMenuSetFalse();
   }, []);
 
-  const navigateToReview = useCallback(
-    (e: React.MouseEvent) => {
-      e.preventDefault();
-      router.navigate(routesNames.LIBS_LIB, { lib: lib?.id });
-      openPrimaryMenuSetFalse();
-    },
-    [lib?.id],
-  );
+  const navigateToReview = (e: React.MouseEvent) => {
+    e.preventDefault();
+
+    router.navigate(routesNames.LIBS_LIB, { lib: lib?.id });
+    openPrimaryMenuSetFalse();
+  };
 
   const onItemClick = useCallback(
     ({ e, item }: { e: React.MouseEvent; item: PreparedStand }) => {

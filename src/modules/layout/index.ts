@@ -1,4 +1,5 @@
-import { action, atom, computed } from '@reatom/core';
+import { resizeObservedAtom } from '@consta/uikit/__internal__/src/utils/state/resizeObservedAtom';
+import { action, atom, computed, onEvent } from '@reatom/core';
 
 import { breakpointsAtom } from '##/modules/breakpoints';
 import { reatomBoolean } from '##/primitives/reatomBoolean';
@@ -35,6 +36,38 @@ export const leftSideScrollContainerAtom = atom<HTMLDivElement | null>(null);
 
 export const leftSideScrollContainerScrollTopAtom = atom(0);
 
+export const documentScrollTopAtom = atom(0);
+
+export const headerElAtom = atom<null | HTMLDivElement>(null).extend(
+  (target) => ({
+    setElement: (el: HTMLDivElement) => {
+      target.set(el);
+    },
+  }),
+);
+
+export const desktopHeaderHeightAtom = resizeObservedAtom(headerElAtom, (el) =>
+  Math.ceil(el?.getBoundingClientRect().height || 0),
+);
+
+export const rightSideFixedAtom = computed(
+  () => desktopHeaderHeightAtom() < documentScrollTopAtom(),
+);
+
+export const rightSideNegativeAddendHeightAtom = computed(() => {
+  const desktopHeaderHeight = desktopHeaderHeightAtom();
+  const documentScrollTop = documentScrollTopAtom();
+  if (desktopHeaderHeight > documentScrollTop) {
+    return Math.ceil(desktopHeaderHeight - documentScrollTop);
+  }
+  return 0;
+});
+
+// effect(() => {
+//   console.log(headerSizeAtom());
+//   console.log(headerHeightAtom());
+// });
+
 export const leftSideScrollContainerScrollTopSetAction = action(() => {
   const scrollContainer = leftSideScrollContainerAtom();
   if (scrollContainer) {
@@ -45,13 +78,11 @@ export const leftSideScrollContainerScrollTopSetAction = action(() => {
   }
 });
 
-breakpointsAtom.subscribe((state) => {
-  if (state.m) {
-    openLeftSideAtom.setFalse();
-  }
-  if (state.l) {
-    openRightSideAtom.setTrue();
-  } else {
-    openRightSideAtom.setFalse();
-  }
+breakpointsAtom.subscribe(() => {
+  openLeftSideAtom.setFalse();
+  openRightSideAtom.setFalse();
+});
+
+onEvent(document, 'scroll', () => {
+  documentScrollTopAtom.set(document.documentElement.scrollTop);
 });

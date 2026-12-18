@@ -56,7 +56,7 @@ export const Code = (props: React.HTMLAttributes<HTMLSpanElement>) => {
           {...otherProps}
           style={style}
           language={getLanguage(className)}
-          className={classnames(className, cnMixScrollBar())}
+          className={classnames(className, cnMixScrollBar({ size: 'xs' }))}
         >
           {value}
         </Highlight>

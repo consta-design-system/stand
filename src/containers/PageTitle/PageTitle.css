@@ -1,0 +1,43 @@
+.stand--PageTitle {
+  &-Title {
+    margin-bottom: var(--space-m);
+    font-size: var(--lazy-docs-size-3xl);
+    font-weight: var(--font-weight-text-bold);
+  }
+
+  &-Description,
+  &-Badges {
+    margin-bottom: var(--space-l);
+  }
+
+  &-NormalPositionContent {
+    max-width: var(--doc-layout-content-max-width);
+    margin-left: calc(
+      (
+          100% - var(--doc-layout-content-max-width) -
+            var(--doc-layout-right-side-width)
+        ) /
+        2
+    );
+
+    & > *:last-child {
+      margin-bottom: var(--space-2xl);
+    }
+  }
+
+  &-ThemeToggler.Button {
+    position: absolute;
+    top: var(--doc-layout-content-padding-top);
+    right: var(--doc-layout-content-padding-right);
+  }
+
+  &-Navigation {
+    margin-left: calc(
+      (
+          100% - var(--doc-layout-content-max-width) -
+            var(--doc-layout-right-side-width)
+        ) /
+        2
+    );
+  }
+}

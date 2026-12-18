@@ -5,13 +5,8 @@ import { Text } from '@consta/uikit/Text';
 import { useAction, useAtom } from '@reatom/react';
 import React, { Fragment, useEffect } from 'react';
 
-import { LibDescription } from '##/components/LibDescription';
 import { libsIsOneLibAtom } from '##/modules/libs';
-import {
-  libsPageDescriptionAtom,
-  libsPageItemsAtom,
-  libsPageTitleAtom,
-} from '##/modules/libsPage';
+import { libsPageItemsAtom } from '##/modules/libsPage';
 import { navigateToAction, routesNames } from '##/modules/router';
 import { cn } from '##/utils/bem';
 
@@ -19,8 +14,6 @@ const cnLibsPage = cn('LibsPage');
 
 export const LibsPage: React.FC = () => {
   const [groups] = useAtom(libsPageItemsAtom);
-  const [title] = useAtom(libsPageTitleAtom);
-  const [description] = useAtom(libsPageDescriptionAtom);
   const [isOneLib] = useAtom(libsIsOneLibAtom);
   const navigateTo = useAction(navigateToAction);
 
@@ -37,23 +30,6 @@ export const LibsPage: React.FC = () => {
 
   return (
     <div className={cnLibsPage()}>
-      <Text
-        className={cnMixSpace({ mB: 'l' })}
-        as="h1"
-        weight="bold"
-        size="3xl"
-        lineHeight="m"
-        view="primary"
-      >
-        {title}
-      </Text>
-
-      {description && (
-        <div className={cnMixSpace({ mB: '3xl' })}>
-          <LibDescription description={description} />
-        </div>
-      )}
-
       {groups.map((group, groupIndex) => {
         const List = group.renderList;
 
@@ -61,9 +37,8 @@ export const LibsPage: React.FC = () => {
           <Fragment key={groupIndex}>
             {group.label && group.visibleLabel && (
               <Text
-                className={cnMixSpace({ mB: 'l' })}
+                className={cnLibsPage('Title', [cnMixSpace({ mB: 'l' })])}
                 as="h2"
-                size="2xl"
                 lineHeight="m"
                 view="primary"
               >

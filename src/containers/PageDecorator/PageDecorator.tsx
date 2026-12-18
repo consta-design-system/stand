@@ -7,6 +7,8 @@ import { currentThemeAtom } from '##/modules/theme';
 type PageDecoratorProps = {
   children: React.ReactElement;
   type?: 'default' | 'variants';
+  className?: string;
+  style?: React.CSSProperties;
 };
 
 export const PageDecorator = (props: PageDecoratorProps) => {

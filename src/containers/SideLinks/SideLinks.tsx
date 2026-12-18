@@ -11,7 +11,6 @@ import React, { memo, useRef } from 'react';
 
 import { BannerLinks } from '##/components/BannerLinks';
 import { MdxMenuTransfer } from '##/containers/MdxMenuTransfer';
-import { ThemeToggler } from '##/containers/ThemeToggler';
 import { breakpointsAtom } from '##/modules/breakpoints';
 import { openRightSideAtom } from '##/modules/layout';
 import { cn } from '##/utils/bem';
@@ -42,32 +41,39 @@ export const SideLinks = memo(() => {
           return (
             <div
               ref={slotMainRef}
-              className={cnSideLinks(
-                'Slot',
-                { animate, size: 'm', withOpenButton },
-                [
+              className={cnSideLinks('Slot', {
+                animate,
+                size: 'm',
+                withOpenButton,
+              })}
+            >
+              <div
+                className={cnSideLinks('Content', [
                   cnMixSpace({ pV: 'xl', pH: 'm' }),
                   cnMixScrollBar({ invisible: true }),
-                ],
-              )}
-            >
-              <div className={cnSideLinks('BannerButtons')}>
-                <BannerLinks />
-              </div>
-              <MdxMenuTransfer className={cnSideLinks('Menu')} />
-              <div className={cnSideLinks('ControlsWrap')}>
-                <div className={cnSideLinks('Controls')}>
-                  <ThemeToggler />
-                  {withOpenButton && (
-                    <Button
-                      size="s"
-                      view="ghost"
-                      onlyIcon
-                      iconLeft={IconArrowRight}
-                      onClick={toggleRightSide}
-                      form="round"
-                    />
-                  )}
+                ])}
+              >
+                {withOpenButton && (
+                  <div className={cnSideLinks('ControlsWrap')}>
+                    <div className={cnSideLinks('Controls')}>
+                      <Button
+                        size="s"
+                        view="ghost"
+                        onlyIcon
+                        iconLeft={IconArrowRight}
+                        onClick={toggleRightSide}
+                        form="round"
+                      />
+                    </div>
+                  </div>
+                )}
+
+                <div className={cnSideLinks('Menu')}>
+                  <MdxMenuTransfer />
+                </div>
+
+                <div className={cnSideLinks('BannerButtons')}>
+                  <BannerLinks />
                 </div>
               </div>
             </div>
@@ -93,9 +99,10 @@ export const SideLinks = memo(() => {
                   view="popover"
                 />
               </div>
-              <div className={cnSideLinks('ControlsWrap')}>
-                <div className={cnSideLinks('Controls')}>
-                  {withOpenButton && (
+
+              {withOpenButton && (
+                <div className={cnSideLinks('ControlsWrap')}>
+                  <div className={cnSideLinks('Controls')}>
                     <Button
                       size="s"
                       view="ghost"
@@ -104,10 +111,9 @@ export const SideLinks = memo(() => {
                       onClick={toggleRightSide}
                       form="round"
                     />
-                  )}
-                  <ThemeToggler />
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           );
         }}

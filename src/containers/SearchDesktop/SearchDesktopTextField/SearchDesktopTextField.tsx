@@ -1,19 +1,18 @@
 import { IconSearchStroked } from '@consta/icons/IconSearchStroked';
 import { TextField } from '@consta/uikit/TextField';
 import { useDebounce } from '@consta/uikit/useDebounce';
+import { wrap } from '@reatom/core';
 import { useAction, useAtom } from '@reatom/react';
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 
 import {
-  fieldRefAtom,
+  fieldElAtom,
   inputFocusedAtom,
   inputValueAtom,
   searchValueAtom,
 } from '##/modules/search';
 
 export const SearchDesktopTextField = () => {
-  const ref = useRef<HTMLDivElement>(null);
-
   const [value] = useAtom(inputValueAtom);
 
   const setSearchValueAtomDebounced = useDebounce(searchValueAtom, 300);
@@ -27,19 +26,13 @@ export const SearchDesktopTextField = () => {
     }
   });
 
-  // Перенести формирование fieldRefAtom непосредственно в DOM
-
-  useEffect(() => {
-    fieldRefAtom.set(ref);
-  }, [ref]);
-
   return (
     <TextField
       view="clear"
       leftSide={IconSearchStroked}
       placeholder="Компонент или статья"
       size="s"
-      ref={ref}
+      ref={wrap(fieldElAtom.setElement)}
       onFocus={useAction(inputFocusedAtom.setTrue)}
       value={value}
       onChange={onChange}

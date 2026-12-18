@@ -1,4 +1,10 @@
 .stand--LibsPage {
+  &-Title {
+    margin-bottom: var(--space-xl);
+    font-size: var(--lazy-docs-size-2xl);
+    font-weight: var(--font-weight-text-bold);
+  }
+
   &-Section {
     &:not(:last-child) {
       margin-bottom: var(--space-4xl);
