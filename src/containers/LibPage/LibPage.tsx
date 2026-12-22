@@ -4,7 +4,6 @@ import { Text } from '@consta/uikit/Text';
 import { useAtom } from '@reatom/react';
 import React from 'react';
 
-import { LibDescription } from '##/components/LibDescription';
 import { ListCardMini } from '##/components/ListCard';
 import { routesNames } from '##/modules/router';
 import { getComponentRepositoryUrl } from '##/modules/stand';
@@ -25,16 +24,6 @@ export const LibPage: React.FC = () => {
 
   return (
     <div className={cnLibPage(null, ['theme_gap_medium'])}>
-      <div className={cnLibPage('Lib')}>
-        <Text size="3xl" lineHeight="m" weight="bold" view="primary">
-          {lib.title}
-        </Text>
-        {(lib.fullDescription || lib.description) && (
-          <LibDescription
-            description={lib.fullDescription || lib.description}
-          />
-        )}
-      </div>
       {groups.map((group, groupIndex) => {
         const RenderList = group.group?.renderList || ListCardMini;
 

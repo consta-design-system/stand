@@ -11,7 +11,6 @@ import React, { memo, useRef } from 'react';
 
 import { BannerLinks } from '##/components/BannerLinks';
 import { MdxMenuTransfer } from '##/containers/MdxMenuTransfer';
-import { ThemeToggler } from '##/containers/ThemeToggler';
 import { breakpointsAtom } from '##/modules/breakpoints';
 import { openRightSideAtom } from '##/modules/layout';
 import { cn } from '##/utils/bem';
@@ -55,10 +54,10 @@ export const SideLinks = memo(() => {
                 <BannerLinks />
               </div>
               <MdxMenuTransfer className={cnSideLinks('Menu')} />
-              <div className={cnSideLinks('ControlsWrap')}>
-                <div className={cnSideLinks('Controls')}>
-                  <ThemeToggler />
-                  {withOpenButton && (
+
+              {withOpenButton && (
+                <div className={cnSideLinks('ControlsWrap')}>
+                  <div className={cnSideLinks('Controls')}>
                     <Button
                       size="s"
                       view="ghost"
@@ -67,9 +66,9 @@ export const SideLinks = memo(() => {
                       onClick={toggleRightSide}
                       form="round"
                     />
-                  )}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           );
         }}
@@ -93,9 +92,10 @@ export const SideLinks = memo(() => {
                   view="popover"
                 />
               </div>
-              <div className={cnSideLinks('ControlsWrap')}>
-                <div className={cnSideLinks('Controls')}>
-                  {withOpenButton && (
+
+              {withOpenButton && (
+                <div className={cnSideLinks('ControlsWrap')}>
+                  <div className={cnSideLinks('Controls')}>
                     <Button
                       size="s"
                       view="ghost"
@@ -104,10 +104,9 @@ export const SideLinks = memo(() => {
                       onClick={toggleRightSide}
                       form="round"
                     />
-                  )}
-                  <ThemeToggler />
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           );
         }}

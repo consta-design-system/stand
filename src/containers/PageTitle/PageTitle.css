@@ -1,0 +1,30 @@
+.stand--PageTitle {
+  position: relative;
+
+  &-NormalPositionContent {
+    max-width: var(--doc-layout-content-max-width);
+    margin-left: calc(
+      (
+          100% - var(--doc-layout-content-max-width) -
+            var(--doc-layout-right-side-width)
+        ) /
+        2
+    );
+  }
+
+  &-ThemeToggler.Button {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+
+  &-Navigation {
+    margin-left: calc(
+      (
+          100% - var(--doc-layout-content-max-width) -
+            var(--doc-layout-right-side-width)
+        ) /
+        2
+    );
+  }
+}

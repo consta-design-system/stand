@@ -13,10 +13,7 @@ import { PageTitle } from '##/containers/PageTitle';
 import { SideLinks } from '##/containers/SideLinks';
 import { VariantsPage } from '##/containers/VariantsPage';
 import { useDocumentTitle } from '##/hooks/useDocumentTitle';
-import {
-  breakpointsAtom,
-  useBreakpointsSubscriber,
-} from '##/modules/breakpoints';
+import { useBreakpointsSubscriber } from '##/modules/breakpoints';
 import { pageAtom } from '##/modules/pages';
 import { routesNames } from '##/modules/router';
 import { footerAtom } from '##/modules/standsConfigs';

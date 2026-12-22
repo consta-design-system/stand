@@ -1,7 +1,10 @@
 .stand--DocLayout {
   --header-height: 60px;
-  --doc-layout-mini-side-width: 82px;
-  --doc-layout-side-width: 288px;
+  --doc-layout-side-width-s: 82px;
+  --doc-layout-side-width-m: 288px;
+  --doc-layout-side-width-l: 540px;
+  --doc-layout-side-width-xl: 670px;
+  --doc-layout-content-max-width: 800px;
   --doc-layout-left-side-z-index: 1010;
   --doc-layout-center-padding-left: 0;
   --doc-layout-center-padding-right: 0;
@@ -21,16 +24,7 @@
 
   min-height: 100vh;
   background: var(--color-bg-default);
-
-  &-Header {
-    position: sticky;
-    z-index: 100;
-    top: 0;
-    left: 0;
-    width: 100%;
-    grid-column-start: 1;
-    grid-column-end: 4;
-  }
+  font-size: var(--lazy-docs-size-m);
 
   &-Page {
     padding-right: var(--doc-layout-center-padding-right);
@@ -44,61 +38,74 @@
     padding-bottom: var(--doc-layout-content-padding-bottom);
   }
 
-  &-Content {
+  &-Page {
     padding-left: var(--doc-layout-content-padding-left);
     padding-right: var(--doc-layout-content-padding-right);
     padding-top: var(--doc-layout-content-padding-top);
     padding-bottom: var(--doc-layout-content-padding-bottom);
   }
-  /* padding: var(--doc-layout-content-padding-top)
-      var(--doc-layout-content-padding-right)
-      var(--doc-layout-content-padding-bottom)
-      var(--doc-layout-content-padding-left); */
-  /* } */
 
-  /* position: relative;
-
-
-  &_breakpointS {
-    --doc-layout-content-padding-standard: var(--space-2xl);
-    --doc-layout-content-padding-standard-top: var(--space-xl);
-    --doc-layout-content-padding-standard-bottom: var(--space-4xl);
-  }
-
-  &_breakpointM {
-    --doc-layout-center-padding-left: var(--doc-layout-side-width);
-    --doc-layout-center-padding-right: var(--doc-layout-mini-side-width);
-    --doc-layout-content-padding-top: var(
-      --doc-layout-content-padding-standard
-    );
-  }
-
-  &_breakpointL {
-    --doc-layout-center-padding-right: var(--doc-layout-side-width);
-  }
-
-  
-
-  
-
-  &-Paper {
-    max-width: 100%;
-    max-width: 800px;
-    min-height: 100%;
+  &-Content {
     margin: 0 auto;
-    border-radius: 0;
+    max-width: var(--doc-layout-content-max-width);
+  }
+}
+
+.stand--DocLayout_breakpointM {
+  --doc-layout-left-side-width: var(--doc-layout-side-width-m);
+  --doc-layout-right-side-width: var(--doc-layout-side-width-s);
+}
+
+.stand--DocLayout_breakpointL {
+  --doc-layout-left-side-width: var(--doc-layout-side-width-m);
+  --doc-layout-right-side-width: var(--doc-layout-side-width-m);
+}
+
+.stand--DocLayout_breakpointXl {
+  --doc-layout-left-side-width: var(--doc-layout-side-width-m);
+  --doc-layout-right-side-width: var(--doc-layout-side-width-l);
+}
+
+.stand--DocLayout_breakpoint2xl {
+  --doc-layout-left-side-width: var(--doc-layout-side-width-m);
+  --doc-layout-right-side-width: var(--doc-layout-side-width-xl);
+}
+
+.stand--DocLayout_breakpointM .stand--DocLayout {
+  &-Grid {
+    display: grid;
+    grid-template-columns:
+      var(--doc-layout-left-side-width) minmax(
+        var(--doc-layout-content-max-width),
+        1fr
+      )
+      var(--doc-layout-right-side-width);
   }
 
- 
+  &-Header {
+    border-bottom: 1px solid var(--color-bg-border);
+    border-right: 1px solid var(--color-bg-border);
+    position: sticky;
+    top: 0;
+  }
 
-  &-SecondaryMenuButton.Text {
-    display: inline-flex;
-    align-items: center;
-    margin-top: var(--space-xl);
-    margin-bottom: var(--space-l);
-    margin-left: var(--space-xl);
-    color: var(--color-typo-link);
-    cursor: pointer;
-    gap: var(--space-m);
-  } */
+  &-Title {
+    grid-column-end: span 2;
+    border-bottom: 1px solid var(--color-bg-border);
+  }
+
+  &-Menu {
+    border-right: 1px solid var(--color-bg-border);
+  }
+
+  &-Menu {
+    max-height: calc(100vh - var(--doc-layout-header-height));
+    overflow-y: auto;
+    position: sticky;
+    top: var(--doc-layout-header-height);
+  }
+
+  &-RightSide {
+    position: relative;
+  }
 }

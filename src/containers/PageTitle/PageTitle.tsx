@@ -4,12 +4,11 @@ import { Text } from '@consta/uikit/Text';
 import { computed } from '@reatom/core';
 import { reatomComponent } from '@reatom/react';
 import React, { memo } from 'react';
-import { useRoute } from 'react-router5';
-import { State } from 'router5';
 
 import { PageBadges } from '##/containers/PageBadges';
 import { PageDescription } from '##/containers/PageDescription';
 import { StandPageNavigation } from '##/containers/StandPageNavigation';
+import { ThemeToggler } from '##/containers/ThemeToggler';
 import { libAtom } from '##/modules/lib';
 import {
   libsPageDescriptionAtom,
@@ -77,15 +76,23 @@ export const PageTitle = memo(
   reatomComponent(() => {
     return (
       <div className={cnPageTitle()}>
-        <Text className={cnPageTitle('Title')} lineHeight="m" weight="bold">
-          {titleAtom()}
-        </Text>
+        <div className={cnPageTitle('NormalPositionContent')}>
+          <Text className={cnPageTitle('Title')} lineHeight="m" weight="bold">
+            {titleAtom()}
+          </Text>
+          <div className={cnPageTitle('Description')}>
+            <PageDescription description={descriptionAtom()} />
+          </div>
+          <div className={cnPageTitle('Badges')}>
+            <PageBadges />
+          </div>
+        </div>
 
-        <PageDescription description={descriptionAtom()} />
+        <div className={cnPageTitle('Navigation')}>
+          <StandPageNavigation />
+        </div>
 
-        <PageBadges />
-
-        <StandPageNavigation />
+        <ThemeToggler className={cnPageTitle('ThemeToggler')} />
       </div>
     );
   }),

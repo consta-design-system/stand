@@ -65,17 +65,23 @@ const textSizeSMap: Record<TextPropSize, TextPropSize> = {
 };
 
 const sizeMap: Record<Breakpoint, Record<TextPropSize, TextPropSize>> = {
-  xs: textSizeSMap,
-  s: textSizeMMap,
-  m: textSizeMMap,
-  l: textSizeMMap,
+  'xs': textSizeSMap,
+  's': textSizeMMap,
+  'm': textSizeMMap,
+  'l': textSizeMMap,
+  'xl': textSizeMMap,
+  '2xl': textSizeMMap,
+  '3xl': textSizeMMap,
 };
 
 const gapMap: Record<Breakpoint, Record<Gap, Gap>> = {
-  xs: gapSizeSMap,
-  s: gapSizeMMap,
-  m: gapSizeMMap,
-  l: gapSizeMMap,
+  'xs': gapSizeSMap,
+  's': gapSizeMMap,
+  'm': gapSizeMMap,
+  'l': gapSizeMMap,
+  'xl': gapSizeMMap,
+  '2xl': gapSizeMMap,
+  '3xl': gapSizeMMap,
 };
 
 const getSpaceFromDimension = (space: Space, breakpoint: Breakpoint): Space => {

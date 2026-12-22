@@ -19,8 +19,6 @@ const cnLibsPage = cn('LibsPage');
 
 export const LibsPage: React.FC = () => {
   const [groups] = useAtom(libsPageItemsAtom);
-  const [title] = useAtom(libsPageTitleAtom);
-  const [description] = useAtom(libsPageDescriptionAtom);
   const [isOneLib] = useAtom(libsIsOneLibAtom);
   const navigateTo = useAction(navigateToAction);
 
@@ -37,23 +35,6 @@ export const LibsPage: React.FC = () => {
 
   return (
     <div className={cnLibsPage()}>
-      <Text
-        className={cnMixSpace({ mB: 'l' })}
-        as="h1"
-        weight="bold"
-        size="3xl"
-        lineHeight="m"
-        view="primary"
-      >
-        {title}
-      </Text>
-
-      {description && (
-        <div className={cnMixSpace({ mB: '3xl' })}>
-          <LibDescription description={description} />
-        </div>
-      )}
-
       {groups.map((group, groupIndex) => {
         const List = group.renderList;
 
