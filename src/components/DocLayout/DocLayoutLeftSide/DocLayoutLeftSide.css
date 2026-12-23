@@ -1,6 +1,5 @@
 .stand--DocLayoutLeftSide {
   position: fixed;
-  z-index: var(--doc-layout-left-side-z-index);
   top: 0;
   right: auto;
   left: 0;
@@ -23,6 +22,7 @@
   &_open {
     box-shadow: var(--shadow-modal);
     transform: translateX(0);
+    z-index: var(--doc-layout-left-side-z-index);
   }
 
   &_withHeader {

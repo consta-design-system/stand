@@ -1,7 +1,7 @@
 import { getLastPoint, useBreakpoints } from '@consta/uikit/useBreakpoints';
 import { atom, computed } from '@reatom/core';
 
-export type Breakpoint = 'xs' | 's' | 'm' | 'l' | 'xl' | '2xl' | '3xl' | '4xl';
+export type Breakpoint = 'xs' | 's' | 'm' | 'l' | 'xl' | '2xl' | '3xl';
 
 export const breakpoints: Record<Breakpoint, number> = {
   'xs': 0,
@@ -11,7 +11,6 @@ export const breakpoints: Record<Breakpoint, number> = {
   'xl': 1680,
   '2xl': 1800,
   '3xl': 1920,
-  '4xl': 2560,
 };
 
 export const breakpointsAtom = atom<Record<Breakpoint, boolean>>({
@@ -22,7 +21,6 @@ export const breakpointsAtom = atom<Record<Breakpoint, boolean>>({
   'xl': false,
   '2xl': false,
   '3xl': false,
-  '4xl': false,
 });
 
 export const lastBreakpointAtom = computed(

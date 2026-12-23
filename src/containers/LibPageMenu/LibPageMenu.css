@@ -1,10 +1,7 @@
 .stand--LibPageMenu {
   display: flex;
   flex-direction: column;
-  min-height: calc(
-    100% - var(--header-left-side-height) - var(--filters-left-side-height) -
-      1px
-  );
+  min-height: calc(100% - var(--doc-layout-header-height) - 1px);
 
   &-Header {
     display: flex;

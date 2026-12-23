@@ -36,13 +36,13 @@ export const DocLayoutRightSide: React.FC<{
     <div
       style={{ ['--top' as string]: `${top}px` }}
       className={cnDocLayoutRightSide({
-        position: breakpoints.l ? position : 'fixedScrolable',
+        // position: breakpoints.l ? position : 'fixedScrolable',
         open,
         ...createMods(breakpoints),
       })}
       ref={ref}
     >
-      {children}
+      <div className={cnDocLayoutRightSide('Wrap')}>{children}</div>
     </div>
   );
 };

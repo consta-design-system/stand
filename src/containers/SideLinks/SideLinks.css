@@ -20,13 +20,13 @@
       &_s {
         --side-links-animate-transform-exited: translateX(-100%);
         --side-links-controls-direction: column;
-        width: var(--doc-layout-mini-side-width);
+        width: var(--doc-layout-right-side-width);
       }
 
       &_m {
         --side-links-animate-transform-exited: translateX(100%);
         --side-links-controls-direction: row-reverse;
-        width: var(--doc-layout-side-width);
+        width: var(--doc-layout-side-width-m);
       }
     }
 

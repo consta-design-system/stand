@@ -1,13 +1,20 @@
 import './DocLayout.css';
 
+import { onEventEffect } from '@consta/uikit/__internal__/src/utils/state/onEventEffect';
 import { reatomFactoryComponent } from '@consta/uikit/__internal__/src/utils/state/reatomFactoryComponent';
 import { resizeObservedAtom } from '@consta/uikit/__internal__/src/utils/state/resizeObservedAtom';
 import { cnMixScrollBar } from '@consta/uikit/MixScrollBar';
-import { atom, wrap } from '@reatom/core';
+import { atom, AtomLike, wrap } from '@reatom/core';
 import React from 'react';
 
 import { gapMapAtom, sizeMapAtom } from '##/modules/adaptiveSize';
 import { breakpointsAtom } from '##/modules/breakpoints';
+import {
+  desktopHeaderHeightAtom,
+  headerElAtom,
+  headerSizeAtom,
+  rightSideFixedAtom,
+} from '##/modules/layout';
 import { cn } from '##/utils/bem';
 import { createMods } from '##/utils/createMods';
 
@@ -15,6 +22,25 @@ import { DocLayoutLeftSide } from './DocLayoutLeftSide';
 import { DocLayoutRightSide } from './DocLayoutRightSide';
 
 const cnDocLayout = cn('DocLayout');
+
+const DocLayoutRoot: React.FC<{
+  children?: React.ReactNode;
+}> = reatomFactoryComponent(() => {
+  return function ({ children }) {
+    return (
+      <div
+        className={cnDocLayout(createMods(breakpointsAtom()))}
+        style={{
+          ...gapMapAtom(),
+          ...sizeMapAtom(),
+          ['--doc-layout-header-height' as string]: `${desktopHeaderHeightAtom()}px`,
+        }}
+      >
+        {children}
+      </div>
+    );
+  };
+});
 
 export const DocLayout: React.FC<{
   children?: React.ReactNode;
@@ -25,33 +51,16 @@ export const DocLayout: React.FC<{
   title?: React.ReactNode;
   footer?: React.ReactNode;
 }> = reatomFactoryComponent(() => {
-  const headerEl = atom<null | HTMLDivElement>(null);
-  const headerSize = resizeObservedAtom(
-    headerEl,
-    (el) => `${el?.getBoundingClientRect().height || 0}px`,
-  );
-
   return function (props) {
     const breakpoints = breakpointsAtom();
-    const gapMap = gapMapAtom();
-    const sizeMap = sizeMapAtom();
 
     if (breakpoints.m) {
       return (
-        <div
-          className={cnDocLayout(createMods(breakpoints))}
-          style={{
-            ...gapMap,
-            ...sizeMap,
-            ['--doc-layout-header-height' as string]: headerSize(),
-          }}
-        >
+        <DocLayoutRoot>
           <div className={cnDocLayout('Grid')}>
             <div
               className={cnDocLayout('Header')}
-              ref={(el) => {
-                wrap(headerEl.set(el));
-              }}
+              ref={wrap(headerElAtom.setElement)}
             >
               {props.desktopHeader}
             </div>
@@ -65,17 +74,24 @@ export const DocLayout: React.FC<{
               <div className={cnDocLayout('Content')}>{props.children}</div>
               {props.footer}
             </div>
-            <div className={cnDocLayout('RightSide')}>{props.links}</div>
+            <div
+              className={cnDocLayout('RightSide', {
+                fixed: rightSideFixedAtom(),
+              })}
+            >
+              {breakpoints.l ? (
+                props.links
+              ) : (
+                <DocLayoutRightSide>{props.links}</DocLayoutRightSide>
+              )}
+            </div>
           </div>
-        </div>
+        </DocLayoutRoot>
       );
     }
 
     return (
-      <div
-        className={cnDocLayout(createMods(breakpoints))}
-        style={{ ...gapMap, ...sizeMap }}
-      >
+      <DocLayoutRoot>
         <div className={cnDocLayout('Grid')}>
           {!breakpoints.m && (
             <div className={cnDocLayout('Header')}>{props.mobileHeader}</div>
@@ -93,7 +109,7 @@ export const DocLayout: React.FC<{
           </div>
           <DocLayoutRightSide>{props.links}</DocLayoutRightSide>
         </div>
-      </div>
+      </DocLayoutRoot>
     );
   };
 });

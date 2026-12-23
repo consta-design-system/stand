@@ -1556,7 +1556,7 @@
   dependencies:
     chalk "^4.1.0"
 
-"@consta/header@^3.3.0":
+"@consta/header@^3.1.0":
   version "3.3.0"
   resolved "https://registry.yarnpkg.com/@consta/header/-/header-3.3.0.tgz#d8101d9a733650a186d248e25f96f6df89330588"
   integrity sha512-nhTz+/QJDXWVCDIjhYVmhoOO1Vzr4lGaRJ5JWKHdBoACauIK8Ofha8CwECAhdwMDSKc+5phPCKm6AbAZFgxrRA==
@@ -1566,7 +1566,7 @@
   resolved "https://registry.yarnpkg.com/@consta/icons/-/icons-1.7.2.tgz#a94863d73226db653627b31fafe61e8659992f20"
   integrity sha512-14Mw615C5nRKxEpdEr5/ijbM4WGiMyvsSQCRBETltW//YmW+HXkFPf7rF7O4ue44iaquVykhUphbrUghJKoyYQ==
 
-"@consta/uikit@^5.35.0":
+"@consta/uikit@^5.34.0":
   version "5.35.0"
   resolved "https://registry.yarnpkg.com/@consta/uikit/-/uikit-5.35.0.tgz#f2c6dbc8bb862dbb20ec698a585f0cb885e9868d"
   integrity sha512-GaflOE41qXy7ccqhcsmfjs+B65gh1ob4vBgjdz4bo0BUKSdG+GfnvvNqpC/X9FKUxea7IwVJxKV5zlseAN2zkg==

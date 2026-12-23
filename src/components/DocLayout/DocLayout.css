@@ -5,6 +5,7 @@
   --doc-layout-side-width-l: 540px;
   --doc-layout-side-width-xl: 670px;
   --doc-layout-content-max-width: 800px;
+  --doc-layout-grid-max-width: 1920px;
   --doc-layout-left-side-z-index: 1010;
   --doc-layout-center-padding-left: 0;
   --doc-layout-center-padding-right: 0;
@@ -80,6 +81,8 @@
         1fr
       )
       var(--doc-layout-right-side-width);
+    max-width: var(--doc-layout-grid-max-width);
+    margin: 0 auto;
   }
 
   &-Header {
@@ -107,5 +110,10 @@
 
   &-RightSide {
     position: relative;
+    &_fixed {
+      position: fixed;
+      top: 0px;
+      right: 0;
+    }
   }
 }

@@ -1,41 +1,59 @@
 .stand--DocLayoutRightSide {
   --doc-layout-shadow-none:
     0 0 0 var(--color-shadow-modal-1), 0 0 0 var(--color-shadow-modal-2);
-  position: relative;
+  position: sticky;
   right: 0;
-  width: var(--doc-layout-side-width);
+  top: 0;
+  width: var(--doc-layout-right-side-width);
   min-height: 100vh;
   background: var(--color-bg-default);
   border-left: 1px solid var(--color-bg-border);
   box-shadow: var(--doc-layout-shadow-none);
   transition:
     transform 0.2s,
-    box-shadow 0.2s;
-  transform: translateX(100%);
+    box-shadow 0.2s,
+    width 0.2s;
+
+  overflow-x: hidden;
+  /* transform: translateX(100%); */
+
+  position: absolute;
+  top: var(--top);
+  /* transform: translateX(
+    calc(
+      var(--doc-layout-right-side-width) - var(--doc-layout-side-width-m) * -1
+    )
+  ); */
 
   &_breakpointM {
-    transform: translateX(
-      calc(var(--doc-layout-side-width) - var(--doc-layout-mini-side-width))
-    );
+    /* transform: translateX(
+      calc(
+        (var(--doc-layout-right-side-width) - var(--doc-layout-side-width-m)) *
+          -1
+      )
+    ); */
   }
 
   &_open {
     transform: translateX(0);
+    width: var(--doc-layout-side-width-m);
+    /* width: var(--doc-layout-side-width-m); */
   }
 
   &_open.stand--DocLayoutRightSide_breakpointM {
     box-shadow: var(--shadow-modal);
-  }
-
-  &_open.stand--DocLayoutRightSide_breakpointL {
-    box-shadow: var(--doc-layout-shadow-none);
-  }
-
-  &_open:not(.stand--DocLayoutRightSide_breakpointL) {
     z-index: 9000;
   }
 
-  &_position {
+  &-Wrap {
+    width: var(--doc-layout-right-side-width);
+  }
+
+  &_open .stand--DocLayoutRightSide-Wrap {
+    width: var(--doc-layout-side-width-m);
+  }
+
+  /* &_position {
     &_absolute {
       position: absolute;
       top: var(--top);
@@ -57,12 +75,12 @@
       overflow-y: scroll;
       height: 100%;
     }
-  }
+  } */
 }
 
-.Theme .stand--DocLayoutRightSide {
+/* .Theme .stand--DocLayoutRightSide {
   &::-webkit-scrollbar {
     width: 0;
     height: 0;
   }
-}
+} */
