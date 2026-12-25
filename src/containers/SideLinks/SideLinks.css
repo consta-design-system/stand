@@ -1,20 +1,22 @@
 .stand--SideLinks {
   right: 0;
   overflow: hidden;
+  position: relative;
 
-  min-height: calc(100vh - var(--doc-layout-header-height));
+  height: calc(100vh - var(--doc-layout-right-side-negative-addend-height));
+  /* overflow-x: auto; */
   /* height: 100%; */
 
   &-Slot {
     display: flex;
     overflow-y: scroll;
     flex-direction: column-reverse;
+
     /* height: 100%; */
-    min-height: calc(100vh - var(--doc-layout-header-height));
+    height: calc(100vh - var(--doc-layout-right-side-negative-addend-height));
     transition:
-      padding 0.2s,
       transform 0.4s,
-      opacity 0.4s;
+      opacity 0.3s;
 
     &_size {
       &_s {
@@ -31,6 +33,12 @@
     }
 
     &_animate {
+      &_entering,
+      &_exiting {
+        overflow: hidden;
+        position: absolute;
+        top: 0;
+      }
       &_entered,
       &_entering {
         opacity: 1;
@@ -39,15 +47,15 @@
 
       &_exiting,
       &_exited {
-        position: absolute;
-        top: 0;
+        /* position: absolute; */
+        /* top: 0; */
         opacity: 0;
         transform: var(--side-links-animate-transform-exited);
       }
 
       &_entering {
-        position: absolute;
-        top: 0;
+        /* position: absolute;
+        top: 0; */
       }
     }
   }
@@ -60,6 +68,16 @@
     align-items: center;
     margin-bottom: var(--space-l);
     gap: var(--space-m);
+  }
+
+  &-Content {
+    min-height: calc(
+      100vh - var(--doc-layout-right-side-negative-addend-height)
+    );
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    justify-content: space-between;
   }
 
   &-ControlsWrap {
@@ -84,7 +102,7 @@
   }
 
   &-BannerButtons {
-    position: sticky;
-    bottom: 0;
+    /* position: sticky; */
+    /* bottom: 0; */
   }
 }

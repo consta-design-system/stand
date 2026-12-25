@@ -63,6 +63,15 @@ export const rightSideFixedAtom = computed(
   () => desktopHeaderHeightAtom() < documentScrollTopAtom(),
 );
 
+export const rightSideNegativeAddendHeightAtom = computed(() => {
+  const desktopHeaderHeight = desktopHeaderHeightAtom();
+  const documentScrollTop = documentScrollTopAtom();
+  if (desktopHeaderHeight > documentScrollTop) {
+    return desktopHeaderHeight - documentScrollTop;
+  }
+  return 0;
+});
+
 // effect(() => {
 //   console.log(headerSizeAtom());
 //   console.log(headerHeightAtom());

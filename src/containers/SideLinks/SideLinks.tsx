@@ -41,34 +41,39 @@ export const SideLinks = memo(() => {
           return (
             <div
               ref={slotMainRef}
-              className={cnSideLinks(
-                'Slot',
-                { animate, size: 'm', withOpenButton },
-                [
+              className={cnSideLinks('Slot', {
+                animate,
+                size: 'm',
+                withOpenButton,
+              })}
+            >
+              <div
+                className={cnSideLinks('Content', [
                   cnMixSpace({ pV: 'xl', pH: 'm' }),
                   cnMixScrollBar({ invisible: true }),
-                ],
-              )}
-            >
-              <div className={cnSideLinks('BannerButtons')}>
-                <BannerLinks />
-              </div>
-              <MdxMenuTransfer className={cnSideLinks('Menu')} />
-
-              {withOpenButton && (
-                <div className={cnSideLinks('ControlsWrap')}>
-                  <div className={cnSideLinks('Controls')}>
-                    <Button
-                      size="s"
-                      view="ghost"
-                      onlyIcon
-                      iconLeft={IconArrowRight}
-                      onClick={toggleRightSide}
-                      form="round"
-                    />
+                ])}
+              >
+                {withOpenButton && (
+                  <div className={cnSideLinks('ControlsWrap')}>
+                    <div className={cnSideLinks('Controls')}>
+                      <Button
+                        size="s"
+                        view="ghost"
+                        onlyIcon
+                        iconLeft={IconArrowRight}
+                        onClick={toggleRightSide}
+                        form="round"
+                      />
+                    </div>
                   </div>
+                )}
+
+                <MdxMenuTransfer className={cnSideLinks('Menu')} />
+
+                <div className={cnSideLinks('BannerButtons')}>
+                  <BannerLinks />
                 </div>
-              )}
+              </div>
             </div>
           );
         }}

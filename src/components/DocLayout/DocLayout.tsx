@@ -1,10 +1,8 @@
 import './DocLayout.css';
 
-import { onEventEffect } from '@consta/uikit/__internal__/src/utils/state/onEventEffect';
 import { reatomFactoryComponent } from '@consta/uikit/__internal__/src/utils/state/reatomFactoryComponent';
-import { resizeObservedAtom } from '@consta/uikit/__internal__/src/utils/state/resizeObservedAtom';
 import { cnMixScrollBar } from '@consta/uikit/MixScrollBar';
-import { atom, AtomLike, wrap } from '@reatom/core';
+import { wrap } from '@reatom/core';
 import React from 'react';
 
 import { gapMapAtom, sizeMapAtom } from '##/modules/adaptiveSize';
@@ -12,8 +10,8 @@ import { breakpointsAtom } from '##/modules/breakpoints';
 import {
   desktopHeaderHeightAtom,
   headerElAtom,
-  headerSizeAtom,
   rightSideFixedAtom,
+  rightSideNegativeAddendHeightAtom,
 } from '##/modules/layout';
 import { cn } from '##/utils/bem';
 import { createMods } from '##/utils/createMods';
@@ -34,6 +32,7 @@ const DocLayoutRoot: React.FC<{
           ...gapMapAtom(),
           ...sizeMapAtom(),
           ['--doc-layout-header-height' as string]: `${desktopHeaderHeightAtom()}px`,
+          ['--doc-layout-right-side-negative-addend-height' as string]: `${rightSideNegativeAddendHeightAtom()}px`,
         }}
       >
         {children}
