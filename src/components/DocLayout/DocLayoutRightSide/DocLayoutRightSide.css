@@ -12,7 +12,7 @@
 
   transition-duration: 0.1s, 0.2s, 0.1s;
   transition-timing-function: linear, linear, linear;
-  transition-delay: 0.2s, 0s, 0s;
+  transition-delay: 0.09s, 0s, 0s;
   transition-property: transform, box-shadow, width;
 
   overflow-x: hidden;
@@ -28,7 +28,7 @@
     width: var(--doc-layout-side-width-m);
     overflow: hidden;
     box-shadow: var(--shadow-modal);
-    transition-delay: 0s, 0s, 0.2s;
+    transition-delay: 0s, 0.05s, 0.09s;
   }
 
   &_open.stand--DocLayoutRightSide_breakpointM {

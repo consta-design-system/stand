@@ -16,7 +16,7 @@
     height: calc(100vh - var(--doc-layout-right-side-negative-addend-height));
     transition:
       transform 0.4s,
-      opacity 0.3s;
+      opacity 0.1s;
 
     &_size {
       &_s {
