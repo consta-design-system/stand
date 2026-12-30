@@ -11,7 +11,7 @@ export const Table = (props: React.HTMLAttributes<HTMLTableElement>) => {
   const { children, className, ...otherProps } = props;
 
   return (
-    <div className={cnTable('Wrapper', [cnMixScrollBar()])}>
+    <div className={cnTable('Wrapper', [cnMixScrollBar({ size: 'xs' })])}>
       <table className={cnTable(null, [className])} {...otherProps}>
         {children}
       </table>

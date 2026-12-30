@@ -49,7 +49,9 @@ export const DocLayoutLeftSide: React.FC<{
         ref={setLeftSideEl}
       >
         <div
-          className={cnDocLayoutLeftSide('ScrollContainer', [cnMixScrollBar()])}
+          className={cnDocLayoutLeftSide('ScrollContainer', [
+            cnMixScrollBar({ invisible: true }),
+          ])}
           onScroll={(e) => {
             setLeftSideScrollPosition(e.currentTarget.scrollTop);
           }}

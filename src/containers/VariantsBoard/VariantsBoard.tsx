@@ -19,7 +19,10 @@ export const VariantsBoard = forwardRef(
       <div
         {...props}
         ref={ref}
-        className={cnVariantsBoard(null, [cnMixScrollBar(), props.className])}
+        className={cnVariantsBoard(null, [
+          cnMixScrollBar({ size: 'xs' }),
+          props.className,
+        ])}
       >
         {variantsNames.map((id) => {
           return <VariantsField key={id} id={id} />;

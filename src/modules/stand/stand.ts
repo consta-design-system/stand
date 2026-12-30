@@ -1,4 +1,4 @@
-import { computed } from '@reatom/core';
+import { computed, effect } from '@reatom/core';
 import { State } from 'router5';
 
 import { routerAtom, routesNames } from '##/modules/router';
@@ -17,6 +17,20 @@ export const standIdAtom = computed(() => {
 });
 
 export const standAtom = computed(() => stands[standIdAtom()]);
+export const standTabIdAtom = computed(() => routerAtom().route?.params.tab);
+
+export const standLazyAccessVariantsAtom = computed(
+  () => standAtom()?.lazyAccess.variants,
+);
+export const mainTabIsVariantsAtom = computed(
+  () => standTabIdAtom() === undefined && standLazyAccessVariantsAtom(),
+);
+
+effect(() => {
+  console.log('mainTabIsVariantsAtom', mainTabIsVariantsAtom());
+  console.log(standLazyAccessVariantsAtom());
+  console.log(standTabIdAtom());
+});
 
 export const getComponentRepositoryUrl = (stand: PreparedStand | undefined) => {
   if (!stand) {

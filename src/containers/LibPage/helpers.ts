@@ -1,5 +1,5 @@
 import { getGroups } from '@consta/uikit/__internal__/src/utils/getGroups';
-import { atom } from '@reatom/core';
+import { computed } from '@reatom/core';
 import { useAction, useAtom } from '@reatom/react';
 import { useEffect } from 'react';
 
@@ -7,7 +7,7 @@ import { libAtom } from '##/modules/lib';
 import { navigateToAction, routesNames } from '##/modules/router';
 import { Group, PreparedStand } from '##/types';
 
-export const groupsAtom = atom(() => {
+export const groupsAtom = computed(() => {
   const lib = libAtom();
 
   if (!lib?.stands) {

@@ -12,6 +12,7 @@ import { useAtom } from '@reatom/react';
 import React, { useEffect, useRef, useState } from 'react';
 
 import { VariantsBoard } from '##/containers/VariantsBoard';
+import { breakpointsAtom } from '##/modules/breakpoints';
 import { buildPath, routesNames } from '##/modules/router';
 import { variantThemeAtom } from '##/modules/theme';
 import { cn } from '##/utils/bem';
@@ -42,6 +43,7 @@ export const Variants: React.FC<{ stand: string; lib: string }> = ({
   const componentRef = useRef<HTMLDivElement>(null);
   const refBoard = useRef<HTMLDivElement>(null);
   const settingsRef = useRef<HTMLButtonElement>(null);
+  const [breakpoints] = useAtom(breakpointsAtom);
 
   const src = buildPath(routesNames.LIBS_VARIANTS, { stand, lib });
 
@@ -57,7 +59,7 @@ export const Variants: React.FC<{ stand: string; lib: string }> = ({
 
   return (
     <ZIndexContext.Provider value={fullScreen ? 101 : undefined}>
-      <div className={cnVariants({ fullScreen })}>
+      <div className={cnVariants({ fullScreen, breakpointM: breakpoints.m })}>
         <div className={cnVariants('Body')}>
           {!isDesctop && (
             <Button

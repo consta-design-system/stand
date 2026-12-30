@@ -1,0 +1,41 @@
+.stand--StandPageNavigation {
+  margin-right: calc(var(--doc-layout-content-padding-standard) * -1);
+  margin-left: calc(var(--doc-layout-content-padding-standard) * -1);
+
+  &-Wrapper {
+    display: flex;
+    align-items: flex-end;
+    padding: var(--space-xl) var(--doc-layout-content-padding-standard)
+      var(--space-xl) var(--doc-layout-content-padding-standard);
+    gap: var(--space-m);
+
+    &_breakpointM {
+      padding: 0 var(--doc-layout-content-padding-standard) 0
+        var(--doc-layout-content-padding-standard);
+    }
+  }
+
+  &-Tabs {
+    flex: 1;
+    max-width: calc(100% - var(--control-height-s) - var(--space-xl));
+  }
+
+  &-Links {
+    display: inline-flex;
+    flex: none;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-xs);
+
+    &_desktop {
+      & > .Button {
+        color: var(--color-typo-primary);
+        background-color: var(--color-bg-default);
+      }
+    }
+
+    &_breakpointM {
+      padding-bottom: var(--space-m);
+    }
+  }
+}

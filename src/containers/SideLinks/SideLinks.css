@@ -1,36 +1,40 @@
 .stand--SideLinks {
-  position: static;
+  position: sticky;
+  top: 0;
+  right: 0;
   overflow: hidden;
-
-  /* min-height: 100vh; */
-  height: 100%;
+  height: calc(100vh - var(--doc-layout-right-side-negative-addend-height));
 
   &-Slot {
     display: flex;
-    overflow-y: scroll;
     flex-direction: column-reverse;
-    height: 100%;
-    min-height: 100vh;
+    height: calc(100vh - var(--doc-layout-right-side-negative-addend-height));
     transition:
-      padding 0.2s,
       transform 0.4s,
-      opacity 0.4s;
+      opacity 0.1s;
 
     &_size {
       &_s {
         --side-links-animate-transform-exited: translateX(-100%);
         --side-links-controls-direction: column;
-        width: var(--doc-layout-mini-side-width);
+        width: var(--doc-layout-right-side-width);
       }
 
       &_m {
         --side-links-animate-transform-exited: translateX(100%);
         --side-links-controls-direction: row-reverse;
-        width: var(--doc-layout-side-width);
+        width: var(--doc-layout-side-width-m);
       }
     }
 
     &_animate {
+      &_entering,
+      &_exiting {
+        position: absolute;
+        top: 0;
+        overflow: hidden;
+      }
+
       &_entered,
       &_entering {
         opacity: 1;
@@ -39,15 +43,8 @@
 
       &_exiting,
       &_exited {
-        position: absolute;
-        top: 0;
         opacity: 0;
         transform: var(--side-links-animate-transform-exited);
-      }
-
-      &_entering {
-        position: absolute;
-        top: 0;
       }
     }
   }
@@ -60,6 +57,16 @@
     align-items: center;
     margin-bottom: var(--space-l);
     gap: var(--space-m);
+  }
+
+  &-Content {
+    display: flex;
+    overflow-y: auto;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: calc(
+      100vh - var(--doc-layout-right-side-negative-addend-height)
+    );
   }
 
   &-ControlsWrap {

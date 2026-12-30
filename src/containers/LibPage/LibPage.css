@@ -1,6 +1,8 @@
 .stand--LibPage {
   &-Title {
     margin-bottom: var(--space-xl);
+    font-size: var(--lazy-docs-size-2xl);
+    font-weight: var(--font-weight-text-bold);
   }
 
   &-Wrapper {

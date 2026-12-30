@@ -7,7 +7,7 @@ import { useHeader } from '##/hooks/useHeader';
 import { cnH } from '../H';
 
 export const H2 = (props: React.HTMLAttributes<HTMLHeadingElement>) => {
-  const { children, style, ...otherProps } = props;
+  const { children, style, className, ...otherProps } = props;
 
   const ref = useRef<HTMLHeadingElement>(null);
   const { id } = useHeader(children, ref);
@@ -16,7 +16,7 @@ export const H2 = (props: React.HTMLAttributes<HTMLHeadingElement>) => {
     <Text
       {...otherProps}
       ref={ref}
-      className={cnH()}
+      className={cnH(null, className)}
       id={props.id ?? id}
       as="h2"
       weight="bold"

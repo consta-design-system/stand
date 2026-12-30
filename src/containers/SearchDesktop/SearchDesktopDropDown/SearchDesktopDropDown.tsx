@@ -15,7 +15,6 @@ import React, { memo, useRef } from 'react';
 import { SearchLenght, SearchList } from '##/containers/Search';
 import { leftSideElAtom } from '##/modules/layout';
 import {
-  dropDownTopPositionAtom,
   fieldRefAtom,
   inputFocusedAtom,
   isOpenDropdownAtom,
@@ -27,7 +26,6 @@ const cnSearchDesktopDropDown = cn('SearchDesktopDropDown');
 export const SearchDesktopDropDown = memo(() => {
   const [inputRef] = useAtom(fieldRefAtom);
   const [isOpen] = useAtom(isOpenDropdownAtom);
-  const [dropDownTopPosition] = useAtom(dropDownTopPositionAtom);
   const popoverRef = useRef<HTMLDivElement>(null);
   const [leftSideEl] = useAtom(leftSideElAtom);
 
@@ -50,7 +48,6 @@ export const SearchDesktopDropDown = memo(() => {
           anchorRef={inputRef}
           ref={popoverRef}
           container={leftSideEl || undefined}
-          style={{ top: dropDownTopPosition }}
         >
           <SearchList
             className={cnSearchDesktopDropDown('List', [

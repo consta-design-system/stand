@@ -95,10 +95,7 @@ export const BannerLinks = (props: BannerLinksProps) => {
         ref={buttonRef}
         onClick={setIsOpen.toggle}
         form="round"
-        className={cnBannerLinks('Button', [
-          standTheme.themeClassNames.color.accent,
-          className,
-        ])}
+        className={cnBannerLinks('Button', [className])}
         onlyIcon
         iconLeft={MoreSwitchIcon}
       />
